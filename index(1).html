@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b2b">
+<meta name="description" content="Michael Ouma Owino's independent web development portfolio, showcasing responsive design, HTML, CSS and JavaScript.">
+<title>Michael Owino | Web Developer Portfolio</title>
+<style>
+:root{--green:#087443;--dark:#073b2b;--deep:#05291f;--lime:#b4db7c;--light:#edf5ee;--text:#183b2c;--muted:#687b70;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Arial,sans-serif;color:var(--text);line-height:1.7;background:white}
+button,input,textarea{font:inherit}a{color:inherit}
+.progress{height:4px;width:0;position:fixed;top:0;left:0;background:var(--lime);z-index:300}
+.notice{background:#fff5d8;color:#65511a;text-align:center;padding:9px 15px;font-size:11px;font-weight:bold}
+header{position:sticky;top:0;z-index:200;background:white;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 15px #00000010}
+.logo{color:var(--green);font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:#a5bd65}
+nav{display:flex;align-items:center;gap:23px}nav a{text-decoration:none;font-size:13px;font-weight:bold}nav a:hover,nav a.active{color:var(--green)}
+.menu-toggle{display:none;background:var(--green);color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer}
+.hero{background:linear-gradient(120deg,#052d21,#08794d);color:white;padding:85px 7%}
+.hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:10px}.hero .eyebrow{color:var(--lime)}
+.hero h1{font-size:48px;line-height:1.2;margin:17px 0}.hero p{color:#e1eee7;max-width:570px}
+.hero-image{width:100%;height:360px;object-fit:cover;border-radius:17px;box-shadow:0 15px 35px #00000040}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn{display:inline-block;background:var(--lime);color:#123c29;padding:12px 21px;border:1px solid transparent;border-radius:7px;font-weight:bold;font-size:14px;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:white;transform:translateY(-2px)}.btn-outline{background:transparent;color:white;border-color:#c9ed9a}.btn-outline:hover{background:white;color:var(--dark)}
+.section{padding:75px 7%;text-align:center}.section h2{font-size:32px;line-height:1.3;margin-bottom:13px}
+.intro{color:var(--muted);max-width:700px;margin:0 auto 38px}.about{background:var(--light)}
+.about-box{max-width:850px;margin:auto;color:#50685a;text-align:left;background:white;padding:30px;border-radius:12px;border:1px solid #e1ece3}
+.about-box p+p{margin-top:14px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1000px;margin:35px auto 0}
+.skill{background:white;border:1px solid #e1ece3;padding:22px 12px;border-radius:10px}
+.skill strong{color:var(--green);display:block;font-size:16px}.skill span{font-size:12px;color:var(--muted)}
+.cards{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
+.card{background:#f5f8f5;border:1px solid #e4eee6;border-radius:13px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 25px #00000012}
+.card img{width:100%;height:190px;object-fit:cover;display:block}.card-content{padding:22px}
+.card h3{color:var(--green);font-size:19px;margin-bottom:9px}.card p{color:var(--muted);font-size:14px}
+.badge{display:inline-block;margin:13px 0 0;padding:5px 11px;border-radius:20px;background:#e3f1e6;color:var(--green);font-size:11px;font-weight:bold}
+.card .btn{margin-top:17px;padding:10px 15px;font-size:12px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-10px auto 30px}
+.filter-btn{border:1px solid #cbdccf;background:white;color:var(--text);border-radius:25px;padding:9px 17px;cursor:pointer;font-size:13px}
+.filter-btn.active,.filter-btn:hover{background:var(--green);color:white;border-color:var(--green)}
+.feature-strip{background:var(--dark);color:white;padding:45px 7%}
+.feature-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center}
+.feature-grid h3{color:var(--lime);margin-bottom:7px}.feature-grid p{color:#d6e8dc;font-size:13px}
+.process{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.process-item{background:var(--light);padding:25px 18px;border-radius:10px}
+.process-item strong{display:block;color:var(--green);font-size:18px;margin-bottom:8px}.process-item p{color:var(--muted);font-size:13px}
+.cta{background:linear-gradient(120deg,#087443,#075334);color:white;text-align:center;padding:65px 7%}
+.cta p{color:#e0eee5;max-width:650px;margin:12px auto}
+.contact{background:#073b2b;color:white}.contact .eyebrow{color:var(--lime)}.contact .intro{color:#d6e8dc}
+#contact-form{max-width:550px;margin:28px auto;display:flex;flex-direction:column;gap:14px}
+#contact-form input,#contact-form textarea{width:100%;padding:15px;border:1px solid #d5e3d9;border-radius:8px;background:white;color:var(--text);font-size:15px}
+#contact-form textarea{resize:vertical;min-height:130px}#form-status{min-height:25px;font-size:14px}
+.contact-details{margin-top:25px;color:#d6e8dc;font-size:14px}.contact-details a{color:var(--lime);text-decoration:none}
+footer{background:var(--deep);color:#c5d9cc;padding:32px 7%;text-align:center;font-size:13px}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:17px 0}
+.footer-links a{color:#c5d9cc;text-decoration:none}.footer-links a:hover{color:white}
+.modal{display:none;position:fixed;inset:0;z-index:500;background:#000b;padding:20px;align-items:center;justify-content:center}
+.modal.show{display:flex}.modal-content{position:relative;background:white;color:var(--text);width:100%;max-width:520px;border-radius:14px;padding:30px;max-height:85vh;overflow:auto;text-align:left}
+.modal-content h2{color:var(--green);margin-bottom:12px}.modal-content p{color:var(--muted)}
+.modal-close{position:absolute;right:15px;top:10px;border:0;background:transparent;font-size:27px;cursor:pointer;color:var(--text)}
+.back-top{position:fixed;right:17px;bottom:18px;z-index:150;border:0;background:var(--green);color:white;width:43px;height:43px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 3px 12px #0003}
+@media(max-width:750px){
+header{padding:14px 6%;flex-wrap:wrap}.menu-toggle{display:block}
+header nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:14px;padding:20px 0 5px}
+header nav.show{display:flex}.hero{padding:50px 6%}.hero-inner{grid-template-columns:1fr;gap:28px}
+.hero h1{font-size:35px}.hero-image{height:230px}.section{padding:55px 6%}.section h2{font-size:27px}
+.cards{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}
+.feature-grid,.process{grid-template-columns:1fr}.about-box{padding:22px}
+.buttons{flex-direction:column;align-items:flex-start}.buttons .btn{margin:0}
+}
+@media(min-width:751px) and (max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:39px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="notice">OPEN TO INTERNSHIPS • ATTACHMENTS • JUNIOR WEB DEVELOPER OPPORTUNITIES</div>
+<header>
+<div class="logo">MICHAEL<span> OWINO.</span></div>
+<button class="menu-toggle" id="menu-button" onclick="toggleMenu()" aria-expanded="false" aria-controls="main-nav" type="button">☰ Menu</button>
+<nav id="main-nav">
+<a href="#home" onclick="closeMenu()">Home</a><a href="#about" onclick="closeMenu()">About</a><a href="#skills" onclick="closeMenu()">Skills</a><a href="#projects" onclick="closeMenu()">Projects</a><a href="#contact" onclick="closeMenu()">Contact</a>
+</nav>
+</header>
+<section class="hero" id="home">
+<div class="hero-inner"><div>
+<div class="eyebrow">ASPIRING WEB DEVELOPER</div>
+<h1>Building Digital Experiences With Purpose.</h1>
+<p>Hello, I'm Michael Ouma Owino. I'm developing my skills in web development and creating responsive, user-friendly websites using modern web technologies. I enjoy turning ideas into practical digital experiences.</p>
+<div class="buttons">
+<a class="btn" href="#projects">Explore My Projects →</a>
+<a class="btn btn-outline" href="Michael_Ouma_Owino_Web_Developer_CV.pdf" download>Download My CV ↓</a>
+<a class="btn btn-outline" href="https://github.com/MIKYCHAT" target="_blank" rel="noopener noreferrer">View My GitHub ↗</a>
+<a class="btn btn-outline" href="#contact">Contact Me</a>
+</div>
+</div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" alt="Computer and web development workspace">
+</div>
+</section>
+<section class="section about" id="about">
+<div class="eyebrow">ABOUT ME</div><h2>A Curious Mind. A Growing Developer.</h2>
+<p class="intro">My goal is to grow as a developer by building useful, attractive and accessible digital experiences.</p>
+<div class="about-box">
+<p>My name is Michael Ouma Owino. I am an aspiring web developer interested in website design, front-end development and technology.</p>
+<p>I am building practical experience by creating websites, learning how websites work and improving my ability to solve problems through code.</p>
+<p>I am interested in opportunities where I can learn from experienced developers, contribute to a team and continue developing my technical skills.</p>
+</div>
+</section>
+<section class="section" id="skills">
+<div class="eyebrow">MY TECHNICAL TOOLKIT</div><h2>Skills I'm Developing</h2>
+<p class="intro">Technologies I am using and learning through practical website projects.</p>
+<div class="skills">
+<div class="skill"><strong>HTML5</strong><span>Website structure</span></div><div class="skill"><strong>CSS3</strong><span>Design and layouts</span></div>
+<div class="skill"><strong>JavaScript</strong><span>Interactive features</span></div><div class="skill"><strong>Responsive Design</strong><span>Mobile and desktop</span></div>
+<div class="skill"><strong>GitHub</strong><span>Publishing projects</span></div><div class="skill"><strong>Web Forms</strong><span>Contact form integration</span></div>
+<div class="skill"><strong>Problem Solving</strong><span>Testing and improving</span></div><div class="skill"><strong>UI Design</strong><span>User-friendly interfaces</span></div>
+</div>
+</section>
+<section class="feature-strip"><div class="feature-grid">
+<div><h3>Creative Thinking</h3><p>Turning ideas into digital concepts.</p></div>
+<div><h3>Continuous Learning</h3><p>Improving through practice and feedback.</p></div>
+<div><h3>Practical Building</h3><p>Learning by creating real website features.</p></div>
+</div></section>
+<section class="section about" id="projects">
+<div class="eyebrow">MY WORK</div><h2>Website &amp; Concept Projects</h2>
+<p class="intro">A selection of independent demonstrations showing website design, front-end development and digital ideas. These are portfolio projects, not verified company work.</p>
+<div class="filters">
+<button class="filter-btn active" data-filter="all">All Projects</button><button class="filter-btn" data-filter="web">Web Design</button><button class="filter-btn" data-filter="innovation">Innovation</button><button class="filter-btn" data-filter="business">Business</button>
+</div>
+<div class="cards">
+<article class="card" data-category="innovation"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800" alt="Green landscape"><div class="card-content"><h3>Environmental Awareness</h3><p>A concept website for communicating environmental information and encouraging responsible community action.</p><span class="badge">Concept project</span><br><button class="btn view-project" data-title="Environmental Awareness" data-description="This concept explores a responsive website for sharing environmental information, highlighting sustainability topics and encouraging community awareness. It demonstrates page layout, visual storytelling and responsive design.">View Concept →</button></div></article>
+<article class="card" data-category="web"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Developer workstation"><div class="card-content"><h3>Responsive Web Experience</h3><p>A front-end website concept designed to adapt to mobile phones, tablets and desktop screens.</p><span class="badge">Concept project</span><br><button class="btn view-project" data-title="Responsive Web Experience" data-description="This project demonstrates responsive page layouts, navigation, reusable styling and interactive JavaScript features. The goal is to make a website easy to use on different screen sizes.">View Concept →</button></div></article>
+<article class="card" data-category="business"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800" alt="Modern business workspace"><div class="card-content"><h3>Smart Business Website</h3><p>A business website concept exploring professional presentation, services and customer communication.</p><span class="badge">Concept project</span><br><button class="btn view-project" data-title="Smart Business Website" data-description="This concept demonstrates how a business can present its services online, provide clear information and allow visitors to contact the business through a website form.">View Concept →</button></div></article>
+<article class="card" data-category="innovation"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800" alt="Solar panels"><div class="card-content"><h3>Green Energy Information</h3><p>An illustrative digital experience about renewable energy and sustainable technology.</p><span class="badge">Concept project</span><br><button class="btn view-project" data-title="Green Energy Information" data-description="A sample information platform concept that could organise educational content about renewable energy, sustainability and environmental technology.">View Concept →</button></div></article>
+<article class="card" data-category="web"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800" alt="Collaborative office"><div class="card-content"><h3>Professional Landing Page</h3><p>A clean landing page concept with structured sections, navigation and contact options.</p><span class="badge">Concept project</span><br><button class="btn view-project" data-title="Professional Landing Page" data-description="A landing page demonstration showing a clear introduction, content hierarchy, calls to action and a mobile-friendly layout.">View Concept →</button></div></article>
+<article class="card" data-category="business"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800" alt="Business meeting"><div class="card-content"><h3>Digital Business Communication</h3><p>A concept exploring how a website can make it easier for visitors to contact a business.</p><span class="badge">Concept project</span><br><button class="btn view-project" data-title="Digital Business Communication" data-description="This concept focuses on contact forms, clear communication sections and simple user journeys that help website visitors reach a business.">View Concept →</button></div></article>
+</div></section>
+<section class="section"><div class="eyebrow">HOW I APPROACH PROJECTS</div><h2>From Idea to Website</h2><p class="intro">A simple process I use when working on a website concept.</p>
+<div class="process"><div class="process-item"><strong>01. Understand</strong><p>Understand the purpose and needs of the website.</p></div><div class="process-item"><strong>02. Build</strong><p>Create the layout and develop the website features.</p></div><div class="process-item"><strong>03. Test</strong><p>Check the website on different devices and improve it.</p></div></div>
+</section>
+<section class="cta">
+<h2>Ready for My Next Opportunity</h2>
+<p>I am actively looking for opportunities with companies, organisations and development teams where I can learn, contribute and grow as a web developer. I welcome internships, industrial attachments, junior developer positions, entry-level opportunities and mentorship.</p>
+<div class="buttons" style="justify-content:center">
+<a href="Michael_Ouma_Owino_Web_Developer_CV.pdf" class="btn" download>Download My CV →</a>
+<a href="https://github.com/MIKYCHAT" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Visit My GitHub</a>
+<a href="#contact" class="btn btn-outline">Contact Me</a>
+</div>
+</section>
+<section class="section contact" id="contact">
+<div class="eyebrow">GET IN TOUCH</div><h2>Contact Michael</h2>
+<p class="intro">Have feedback, a project idea or a development opportunity? I would be happy to hear from you.</p>
+<form id="contact-form" action="https://formsubmit.app/f/mags88ep63" method="POST">
+<input type="hidden" name="_subject" value="Portfolio Contact - Michael Owino">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<input type="text" name="name" placeholder="Your full name" autocomplete="name" required>
+<input type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+<input type="text" name="topic" placeholder="Subject (optional)">
+<textarea name="message" placeholder="Write your message..." required></textarea>
+<button type="submit" class="btn" id="send-button">Send Message</button><p id="form-status" aria-live="polite"></p>
+</form>
+<div class="contact-details"><p>Email: <a href="mailto:michaelowino323@gmail.com">michaelowino323@gmail.com</a></p><p>Phone: <a href="tel:+254745666104">0745666104</a></p></div>
+</section>
+<footer>
+<div class="logo" style="color:white">MICHAEL<span> OWINO.</span></div>
+<div class="footer-links">
+<a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+<a href="https://github.com/MIKYCHAT" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div>
+<p>Independent Web Development Portfolio</p><p style="margin-top:8px">Built with HTML, CSS and JavaScript.</p>
+<p style="margin-top:12px">© <span id="year"></span> Michael Ouma Owino</p>
+</footer>
+<div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<div class="modal-content"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="eyebrow">PROJECT DETAILS</div><h2 id="modal-title">Project</h2><p id="modal-description"></p><span class="badge">Independent concept demonstration</span></div>
+</div>
+<button class="back-top" id="back-top" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+function toggleMenu(){
+const menu=document.getElementById("main-nav"),button=document.getElementById("menu-button");
+menu.classList.toggle("show");const open=menu.classList.contains("show");
+button.setAttribute("aria-expanded",open);button.textContent=open?"✕ Close":"☰ Menu";
+}
+function closeMenu(){
+const menu=document.getElementById("main-nav"),button=document.getElementById("menu-button");
+menu.classList.remove("show");button.setAttribute("aria-expanded","false");button.textContent="☰ Menu";
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+const filterButtons=document.querySelectorAll(".filter-btn");
+const projectCards=document.querySelectorAll(".card[data-category]");
+filterButtons.forEach(button=>{
+button.addEventListener("click",()=>{
+const filter=button.dataset.filter;
+filterButtons.forEach(item=>item.classList.remove("active"));button.classList.add("active");
+projectCards.forEach(card=>{card.style.display=filter==="all"||card.dataset.category===filter?"":"none";});
+});
+});
+const modal=document.getElementById("project-modal");
+const modalTitle=document.getElementById("modal-title");
+const modalDescription=document.getElementById("modal-description");
+document.querySelectorAll(".view-project").forEach(button=>{
+button.addEventListener("click",()=>{
+modalTitle.textContent=button.dataset.title;modalDescription.textContent=button.dataset.description;
+modal.classList.add("show");document.getElementById("modal-close").focus();
+});
+});
+function closeModal(){modal.classList.remove("show");}
+document.getElementById("modal-close").addEventListener("click",closeModal);
+modal.addEventListener("click",event=>{if(event.target===modal)closeModal();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal();});
+const progress=document.getElementById("progress"),backTop=document.getElementById("back-top");
+window.addEventListener("scroll",()=>{
+const total=document.documentElement.scrollHeight-window.innerHeight;
+const percent=total>0?(window.scrollY/total)*100:0;
+progress.style.width=percent+"%";backTop.style.display=window.scrollY>400?"block":"none";
+});
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+backTop.style.display="none";
+const form=document.getElementById("contact-form"),statusMessage=document.getElementById("form-status"),sendButton=document.getElementById("send-button");
+form.addEventListener("submit",async event=>{
+event.preventDefault();sendButton.disabled=true;sendButton.textContent="Sending...";
+statusMessage.textContent="Please wait while your message is submitted.";
+try{
+const response=await fetch(form.action,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(form)});
+if(!response.ok)throw new Error("The form service returned an error.");
+const result=await response.json();
+if(result.ok!==true)throw new Error(result.error||result.message||"The message could not be submitted.");
+statusMessage.textContent="Thank you! Your message has been submitted.";form.reset();
+}catch(error){
+console.error(error);statusMessage.textContent="Unable to submit the message. Please try again.";
+}finally{sendButton.disabled=false;sendButton.textContent="Send Message";}
+});
+</script>
+</body>
+</html>
